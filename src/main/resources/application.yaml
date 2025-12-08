@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: Ablazzing_cinema
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cinema
+    username: postgres
+    password: Superp0stgrE
+    driver: org.postgresql.Driver
