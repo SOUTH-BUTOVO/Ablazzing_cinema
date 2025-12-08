@@ -14,7 +14,7 @@ number varchar(3) unique not null check (number ~ '^A([1-9]|[1-9][0-9])$'));
 -- идентификатор фильма(связь), дата+время(timestamp тип данных), цена.
 create table session (
 id smallserial primary key, 
-id_movie smallint references movie (id),
+movie_id smallint references movie (id),
 date timestamp,
 price decimal(4,2));
 
@@ -22,6 +22,6 @@ price decimal(4,2));
 -- идентификатор места (связь), идентификатор сеанса (связь), куплен или нет.
 create table ticket (
 id smallserial primary key,
-id_place smallint references place (id),
-id_session smallint references session (id),
+place_id smallint references place (id),
+session_id smallint references session (id),
 purchased bool not null default (false));
